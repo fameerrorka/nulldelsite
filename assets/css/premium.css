@@ -1,0 +1,298 @@
+.nitro {
+  --n-bg: #0b0d12;
+  --n-card: rgba(20, 22, 30, 0.72);
+  --n-line: rgba(255, 255, 255, 0.1);
+  --n-text: #f2f3f5;
+  --n-muted: #b5bac1;
+  --n-soft: #8b8f98;
+  color: var(--n-text);
+}
+[data-theme="light"] .nitro {
+  --n-bg: #f6f7fb;
+  --n-card: rgba(255, 255, 255, 0.9);
+  --n-line: rgba(0, 0, 0, 0.08);
+  --n-text: #111214;
+  --n-muted: #4e5058;
+  --n-soft: #6d6f78;
+}
+
+.nitro-wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+
+.nitro-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 120px 16px 72px;
+  text-align: center;
+  overflow: hidden;
+}
+.nitro-hero__glow {
+  position: absolute;
+  left: 50%;
+  top: -120px;
+  width: 900px;
+  height: 520px;
+  margin-left: -450px;
+  background: radial-gradient(closest-side, rgba(88, 101, 242, 0.45), rgba(244, 63, 94, 0.12) 45%, transparent 70%);
+  filter: blur(8px);
+  z-index: -1;
+  pointer-events: none;
+}
+.nitro-hero__glow--2 {
+  top: 40%;
+  width: 640px;
+  height: 420px;
+  margin-left: -320px;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.22), transparent 70%);
+}
+.nitro-hero__inner { width: min(760px, 100%); margin: 0 auto; }
+.nitro-pill {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(88, 101, 242, 0.18);
+  border: 1px solid rgba(165, 180, 252, 0.35);
+  color: #c4b5fd;
+  margin-bottom: 18px;
+}
+.nitro-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.nitro-hero h1 span {
+  background: linear-gradient(90deg, #c4b5fd, #5865f2 40%, #f43f5e 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nitro-hero p {
+  margin: 0 auto 22px;
+  max-width: 560px;
+  color: var(--n-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.nitro-active {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(35, 165, 90, 0.12);
+  border: 1px solid rgba(35, 165, 90, 0.3);
+  font-weight: 700;
+}
+.nitro-hero__cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.nitro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s, background 0.12s;
+}
+.nitro-btn:hover { transform: translateY(-1px); }
+.nitro-btn--primary {
+  background: linear-gradient(90deg, #5865f2, #7c3aed);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(88, 101, 242, 0.35);
+}
+.nitro-btn--soft {
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border: 1px solid var(--n-line);
+  width: 100%;
+}
+[data-theme="light"] .nitro-btn--soft { background: #f2f3f5; }
+.nitro-btn--ghost {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--n-line);
+}
+.nitro-plan form .nitro-btn { width: 100%; }
+
+.nitro-perks { padding: 24px 0 10px; }
+.nitro-perks h2, .nitro-plans h2, .nitro-compare h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.nitro-perk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .nitro-perk-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .nitro-perk-grid { grid-template-columns: 1fr; }
+}
+.nitro-perk {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--n-card);
+  border: 1px solid var(--n-line);
+  backdrop-filter: blur(14px);
+}
+.nitro-perk__ico {
+  width: 36px; height: 36px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(88, 101, 242, 0.16);
+  color: #c4b5fd;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.nitro-perk h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+.nitro-perk p { margin: 0; color: var(--n-soft); font-size: 13.5px; line-height: 1.45; }
+
+.nitro-plans { padding: 40px 0 20px; }
+.nitro-plans__head { text-align: center; margin-bottom: 22px; }
+.nitro-plans__head p { margin: 0; color: var(--n-muted); }
+
+.nitro-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .nitro-plan-grid { grid-template-columns: 1fr; }
+}
+.nitro-plan {
+  position: relative;
+  padding: 24px 22px 22px;
+  border-radius: 22px;
+  background: var(--n-card);
+  border: 1px solid var(--n-line);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+.nitro-plan::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--plan), transparent);
+}
+.nitro-plan.is-featured {
+  border-color: rgba(244, 63, 94, 0.45);
+  transform: scale(1.02);
+  box-shadow:
+    0 22px 60px rgba(244, 63, 94, 0.18),
+    0 0 0 1px rgba(244, 63, 94, 0.15);
+}
+@media (max-width: 900px) {
+  .nitro-plan.is-featured { transform: none; }
+}
+.nitro-plan__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+  color: #fff;
+}
+.nitro-plan__name {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--plan);
+  margin-bottom: 8px;
+}
+.nitro-plan__price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+.nitro-plan__num { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; }
+.nitro-plan__cur { font-weight: 800; font-size: 18px; }
+.nitro-plan__per { color: var(--n-soft); font-size: 13px; font-weight: 600; margin-left: 4px; }
+.nitro-plan__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.nitro-plan__list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--n-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.nitro-plan__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--plan);
+  font-weight: 900;
+}
+
+.nitro-compare { padding: 36px 0 20px; }
+.nitro-table-wrap {
+  overflow: auto;
+  border-radius: 18px;
+  border: 1px solid var(--n-line);
+  background: var(--n-card);
+}
+.nitro-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+.nitro-table th, .nitro-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--n-line);
+  font-size: 14px;
+}
+.nitro-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--n-soft);
+}
+.nitro-table tr:last-child td { border-bottom: 0; }
+
+.nitro-footer-cta { padding: 28px 0 80px; }
+.nitro-footer-cta__box {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 80% 100% at 50% 0%, rgba(88, 101, 242, 0.28), transparent 55%),
+    var(--n-card);
+  border: 1px solid var(--n-line);
+}
+.nitro-footer-cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.nitro-footer-cta p {
+  margin: 0 auto 18px;
+  max-width: 480px;
+  color: var(--n-muted);
+}

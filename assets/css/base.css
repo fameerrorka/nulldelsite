@@ -1,0 +1,33 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--nm-font);
+  color: var(--nm-text);
+  background: var(--nm-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.nm-nav-open { overflow: hidden; }
+
+a { color: inherit; }
+
+.nm-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--nm-accent);
+  color: #fff;
+  padding: 8px 14px;
+  z-index: 200;
+}
+.nm-skip:focus { left: 12px; top: 12px; }
+
+#main-content { flex: 1; }

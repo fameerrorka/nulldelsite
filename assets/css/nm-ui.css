@@ -1,0 +1,69 @@
+/* Custom selects */
+.nm-select { position: relative; min-width: 160px; }
+.nm-select select {
+  position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px;
+}
+.nm-select__btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.25);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+[data-theme="light"] .nm-select__btn {
+  background: #f2f3f5;
+  border-color: rgba(0,0,0,.1);
+}
+.nm-select__btn::after {
+  content: "";
+  position: absolute;
+  right: 14px; top: 50%;
+  width: 8px; height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-60%) rotate(45deg);
+  opacity: .7;
+}
+.nm-select.is-open .nm-select__btn { border-color: rgba(88,101,242,.55); }
+.nm-select__menu {
+  position: absolute;
+  z-index: 40;
+  left: 0; right: 0; top: calc(100% + 6px);
+  max-height: 260px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(18,20,26,.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+  padding: 6px;
+  display: none;
+}
+[data-theme="light"] .nm-select__menu {
+  background: rgba(255,255,255,.98);
+  border-color: rgba(0,0,0,.08);
+}
+.nm-select.is-open .nm-select__menu { display: block; }
+.nm-select__opt {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nm-select__opt:hover, .nm-select__opt.is-active {
+  background: rgba(88,101,242,.18);
+}
+.nm-select__menu::-webkit-scrollbar { width: 0; height: 0; }
+.nm-select__menu { scrollbar-width: none; }
+
+.cr-alert { padding: 12px 14px; border-radius: 12px; margin: 10px 0; font-size: 14px; font-weight: 600; }
+.cr-alert--err { background: rgba(242,63,67,.12); border: 1px solid rgba(242,63,67,.35); color: #ffb4b4; }
+.cr-alert--ok { background: rgba(35,165,90,.12); border: 1px solid rgba(35,165,90,.35); color: #8dffb0; }

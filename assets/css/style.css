@@ -1,0 +1,7 @@
+/* Entry file kept for compatibility. Primary load is via <link> in templates/header.php */
+@import url("/assets/css/theme.css");
+@import url("/assets/css/base.css");
+@import url("/assets/css/header.css");
+@import url("/assets/css/footer.css");
+@import url("/assets/css/legacy-home.css");
+@import url("/assets/css/home.css");

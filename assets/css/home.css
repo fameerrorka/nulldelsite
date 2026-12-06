@@ -1,0 +1,204 @@
+/* ========== Home hero ========== */
+
+.hero--home {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.58);
+  transition: background 0.25s ease;
+}
+
+/* Light: soft light veil, not dirty gray */
+[data-theme="light"] .hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(242, 243, 245, 0.82) 45%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+[data-theme="light"] .hero-noise {
+  opacity: 0.02;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Title: solid + outline line */
+.hero--home h1 {
+  color: #fff;
+}
+
+.hero--home h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+  text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="light"] .hero--home h1 {
+  color: #0c0d10;
+}
+
+[data-theme="light"] .hero--home h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(12, 13, 16, 0.35);
+  text-stroke: 1.5px rgba(12, 13, 16, 0.35);
+}
+
+[data-theme="light"] .hero--home .badge {
+  color: #4e5058;
+}
+
+[data-theme="light"] .hero--home .badge::before,
+[data-theme="light"] .hero--home .badge::after {
+  background: #9ca3af;
+}
+
+[data-theme="light"] .hero--home > .hero-content > p,
+[data-theme="light"] .hero--home .hero-content > p {
+  color: #3f4450;
+}
+
+/* Stats cards */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+.hero-stat {
+  min-width: 168px;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  border: 1.5px dashed transparent;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.hero-stat:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-stat .num {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.hero-stat .label {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.78;
+  letter-spacing: 0.01em;
+  color: #e8eaed;
+}
+
+.hero-stat--users {
+  border-color: rgba(192, 132, 252, 0.65);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), rgba(0, 0, 0, 0.18));
+  box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.12), 0 0 0 1px rgba(168, 85, 247, 0.08);
+}
+
+.hero-stat--users .num {
+  color: #d8b4fe;
+}
+
+.hero-stat--success {
+  border-color: rgba(74, 222, 128, 0.65);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.16), rgba(0, 0, 0, 0.18));
+  box-shadow: inset 0 1px 0 rgba(134, 239, 172, 0.12), 0 0 0 1px rgba(34, 197, 94, 0.08);
+}
+
+.hero-stat--success .num {
+  color: #86efac;
+}
+
+/* Light theme stats  -  clean white cards, not gray mud */
+[data-theme="light"] .hero-stat {
+  background: #ffffff;
+  border-style: solid;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .hero-stat:hover {
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .hero-stat .label {
+  color: #5c6570;
+  opacity: 1;
+}
+
+[data-theme="light"] .hero-stat--users {
+  border-color: #c4b5fd;
+  background: linear-gradient(145deg, #f5f3ff, #ffffff);
+}
+
+[data-theme="light"] .hero-stat--users .num {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .hero-stat--success {
+  border-color: #86efac;
+  background: linear-gradient(145deg, #f0fdf4, #ffffff);
+}
+
+[data-theme="light"] .hero-stat--success .num {
+  color: #16a34a;
+}
+
+/* Outline CTA on light hero */
+[data-theme="light"] .hero--home .btn-outline {
+  border-color: rgba(12, 13, 16, 0.2);
+  color: #0c0d10;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .hero--home .btn-outline:hover {
+  border-color: rgba(12, 13, 16, 0.4);
+  color: #0c0d10;
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  .hero-stat {
+    min-width: calc(50% - 8px);
+    flex: 1 1 calc(50% - 8px);
+  }
+}
